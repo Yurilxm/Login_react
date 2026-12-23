@@ -1,0 +1,28 @@
+services:
+  login-react:
+    build: .
+    container_name: login-react
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3001:80"
+
+  # Dev with hot reload
+  login-react-dev:
+    build:
+      context: .
+      target: builder
+    container_name: login-react-dev
+    profiles:
+      - dev
+    ports:
+      - "127.0.0.1:5174:5173"
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public
+      - ./index.html:/app/index.html:ro
+      - ./package.json:/app/package.json:ro
+      - ./vite.config.js:/app/vite.config.js:ro
+      - ./tailwind.config.js:/app/tailwind.config.js:ro
+      - ./postcss.config.js:/app/postcss.config.js:ro
+      - ./.env:/app/.env:ro
+    command: npm run dev -- --host 0.0.0.0
